@@ -5,10 +5,15 @@ import java.util.Scanner;
 public class Game {
     private final Scanner scanner = new Scanner(System.in);
     private final Parser parser = new Parser();
+    private final GameOutput out;
     private boolean running = true;
 
+    public Game(GameOutput out){
+        this.out = out;
+    }
+
     public void run(){
-        System.out.println("Welcome! Type 'help' for available commands, 'quit' to exit.");
+        out.println("Welcome! Type 'help' for available commands, 'quit' to exit.");
 
         while (running && scanner.hasNextLine()){
             String line = scanner.nextLine();
@@ -23,19 +28,19 @@ public class Game {
         switch (input.verb()){
             case "help" -> printHelp();
             case "quit" -> {
-                System.out.println("Goodbye!");
+                out.println("Goodbye!");
                 running = false;
             }
-            default -> System.out.println(
+            default -> out.println(
                     "Command not recognized: \"" + input.verb() + "\". Type 'help' for available commands."
             );
         }
     }
 
     private void printHelp(){
-        System.out.println("Available commands:");
-        System.out.println("   help   - list available commands");
-        System.out.println("   quit   - exit the game");
+        out.println("Available commands:");
+        out.println("   help   - list available commands");
+        out.println("   quit   - exit the game");
     }
 
 }

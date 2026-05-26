@@ -4,6 +4,7 @@ import io.muzoo.ssc.assignment.tracker.SscAssignment;
 public class Main extends SscAssignment {
 
     public static void main(String[] args) {
-        new Game().run();
+        GameOutput out = new ConsoleOutput();
+        new Game(out).run();
     }
 }
