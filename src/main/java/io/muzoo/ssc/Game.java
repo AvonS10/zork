@@ -1,6 +1,7 @@
 package io.muzoo.ssc;
 
 import java.util.Scanner;
+import java.util.Optional;
 
 public class Game {
     private final Scanner scanner = new Scanner(System.in);
@@ -33,6 +34,7 @@ public class Game {
         switch (input.verb()){
             case "info" -> showInfo();
             case "look" -> look();
+            case "go" -> go(input.args());
             case "help" -> printHelp();
             case "quit" -> {
                 out.println("Goodbye!");
@@ -48,6 +50,7 @@ public class Game {
         out.println("Available commands:");
         out.println("   info   - show your stats and where you are");
         out.println("   look   - describe your current surroundings");
+        out.println("   go     - move north/east/south/west (e.g. 'go north')");
         out.println("   help   - list available commands");
         out.println("   quit   - exit the game");
     }
@@ -61,6 +64,23 @@ public class Game {
         out.println(currentRoom.getName());
         out.println(currentRoom.getDescription());
 
+    }
+
+    private void go(String args){
+        Optional<Direction> parsed = Direction.from(args);
+        if (parsed.isEmpty()){
+            out.println("Go where? Try: go north / east / south / west.");
+            return;
+        }
+
+        Direction dir = parsed.get();
+        Room next = currentRoom.getExit(dir);
+        if (next == null){
+            out.println("You can't go " + dir.name().toLowerCase() + " from here.");
+            return;
+        }
+        currentRoom = next;
+        look();
     }
 
 }
