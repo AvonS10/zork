@@ -39,12 +39,7 @@ public class Room {
     public void addItem(Item item) {items.add(item);}
     public void removeItem(Item item) {items.remove(item);}
     public Optional<Item> findItem(String name){
-        for (Item item : items){
-            if (item.matches(name)){
-                return Optional.of(item);
-            }
-        }
-        return Optional.empty();
+        return Named.find(items, name);
     }
     public List<Item> getItems(){return Collections.unmodifiableList(items);}
 
@@ -59,9 +54,6 @@ public class Room {
     }
 
     public Optional<Monster> findLivingMonster(String name){
-        for (Monster m : monsters){
-            if (m.isAlive() && m.matches(name)) return Optional.of(m);
-        }
-        return Optional.empty();
+        return Named.find(getLivingMonsters(), name);
     }
 }

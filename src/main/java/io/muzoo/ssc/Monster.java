@@ -1,6 +1,6 @@
 package io.muzoo.ssc;
 
-public class Monster {
+public class Monster implements Named {
     private final String name;
     private final int hpMax;
     private int hp;
@@ -13,7 +13,7 @@ public class Monster {
         this.attackPower = attackPower;
     }
 
-    public String getName() {return name;}
+    @Override public String getName() {return name;}
     public int getHp() {return hp;}
     public int getHpMax() {return hpMax;}
     public int getAttackPower() {return attackPower;}
@@ -25,7 +25,4 @@ public class Monster {
         if (hp < 0) hp = 0;
     }
 
-    public boolean matches(String query){
-        return query != null && name.equalsIgnoreCase(query.trim());
-    }
 }

@@ -1,6 +1,6 @@
 package io.muzoo.ssc;
 
-public class Item {
+public class Item implements Named{
     private final String name;
     private final String description;
 
@@ -9,10 +9,7 @@ public class Item {
         this.description = description;
     }
 
-    public String getName() {return name;}
+    @Override public String getName() {return name;}
     public String getDescription() {return description;}
 
-    public boolean matches(String query){
-        return query != null && name.equalsIgnoreCase(query.trim());
-    }
 }

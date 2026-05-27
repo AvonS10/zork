@@ -3,6 +3,12 @@ package io.muzoo.ssc;
 import java.util.Optional;
 
 public class GoCommand implements Command{
+    private final RoomView view;
+
+    public GoCommand(RoomView view){
+        this.view = view;
+    }
+
     public String name() {return "go";}
     public String description() {return "move north/east/south/west (e.g. 'go north')";}
     public void execute(GameContext context, String args){
@@ -19,7 +25,6 @@ public class GoCommand implements Command{
             return;
         }
         context.moveTo(next);
-        context.out().println(next.getName());
-        context.out().println(next.getDescription());
+        view.render(next, context.out());
     }
 }

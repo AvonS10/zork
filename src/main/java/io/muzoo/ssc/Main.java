@@ -7,6 +7,7 @@ public class Main extends SscAssignment {
         GameOutput out = new ConsoleOutput();
         DiceRoller dice = new RandomDiceRoller();
         Combat combat = new Combat(dice);
+        RoomView view = new RoomView();
 
         Player player = new Player("Wylder", 30, 5);
         Room cell = new Room("Damp Cell", "A cramped old jail cell. Water drips somewhere in the dark. To the north, a heavy door blocks the way.");
@@ -19,8 +20,8 @@ public class Main extends SscAssignment {
 
         CommandRegistry registry = new CommandRegistry();
         registry.register(new InfoCommand());
-        registry.register(new LookCommand());
-        registry.register(new GoCommand());
+        registry.register(new LookCommand(view));
+        registry.register(new GoCommand(view));
         registry.register(new TakeCommand());
         registry.register(new DropCommand());
         registry.register(new InventoryCommand());

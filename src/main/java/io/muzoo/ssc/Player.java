@@ -39,12 +39,7 @@ public class Player {
     public void addItem(Item item) {inventory.add(item);}
     public void removeItem(Item item) {inventory.remove(item);}
     public Optional<Item> findItem(String name){
-        for (Item item : inventory){
-            if (item.matches(name)){
-                return Optional.of(item);
-            }
-        }
-        return Optional.empty();
+        return Named.find(inventory, name);
     }
 
     public List<Item> getInventory() {return Collections.unmodifiableList(inventory);

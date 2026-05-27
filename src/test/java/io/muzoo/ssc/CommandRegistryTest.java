@@ -8,10 +8,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class CommandRegistryTest {
 
+    RoomView view = new RoomView();
+
     @Test
     void lookup_findsRegisteredVerb_andMissesUnknown(){
         CommandRegistry registry = new CommandRegistry();
-        registry.register(new LookCommand());
+        registry.register(new LookCommand(view));
 
         assertNotNull(registry.lookup("look"));
         assertNull(registry.lookup("kaboom"));
@@ -21,8 +23,8 @@ public class CommandRegistryTest {
     void all_preservesRegistrationOrder(){
         CommandRegistry registry = new CommandRegistry();
         registry.register(new InfoCommand());
-        registry.register(new LookCommand());
-        registry.register(new GoCommand());
+        registry.register(new LookCommand(view));
+        registry.register(new GoCommand(view));
 
         List<String> verbs = registry.all().stream().map(Command::name).collect(Collectors.toList());
         assertEquals(List.of("info", "look", "go"), verbs);
