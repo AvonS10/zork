@@ -7,10 +7,16 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class GameInfoLookTest {
 
+    private CommandRegistry registryWith(Command... commands){
+        CommandRegistry r = new CommandRegistry();
+        for (Command c : commands) r.register(c);
+        return r;
+    }
+
     @Test
     void look_printsRoomNameThenDescription() {
         RecordingOutput out = new RecordingOutput();
-        Game game = new Game(out, new Player("Wylder", 30, 5), new Room("Cell", "A damp cell."));
+        Game game = new Game(out, new Player("Wylder", 30, 5), new Room("Cell", "A damp cell."), registryWith(new LookCommand()));
 
         game.handle(new ParsedInput("look", ""));
 
@@ -20,7 +26,7 @@ public class GameInfoLookTest {
     @Test
     void info_reflectsPlayerStats() {
         RecordingOutput out = new RecordingOutput();
-        Game game = new Game(out, new Player("Wylder", 30, 5), new Room("Cell", "A damp cell."));
+        Game game = new Game(out, new Player("Wylder", 30, 5), new Room("Cell", "A damp cell."), registryWith(new InfoCommand()));
 
         game.handle(new ParsedInput("info", ""));
 

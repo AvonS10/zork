@@ -11,7 +11,10 @@ public class GameMovementTest {
         Room cell = new Room("Cell", "A damp cell.");
         Room hall = new Room("Hall", "A long hall.");
         cell.connect(Direction.NORTH, hall);
-        return new Game(out, new Player("Wylder", 30, 5), cell);
+        CommandRegistry registry = new CommandRegistry();
+        registry.register(new GoCommand());
+        registry.register(new LookCommand());
+        return new Game(out, new Player("Wylder", 30, 5), cell, registry);
     }
 
     @Test

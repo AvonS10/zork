@@ -11,6 +11,13 @@ public class Main extends SscAssignment {
         Room corridor = new Room("Stone Corridor", "A narrow corridor of damp mossy stone. The cell lies back to the south.");
         cell.connect(Direction.NORTH, corridor);
 
-        new Game(out, player, cell).run();
+        CommandRegistry registry = new CommandRegistry();
+        registry.register(new InfoCommand());
+        registry.register(new LookCommand());
+        registry.register(new GoCommand());
+        registry.register(new HelpCommand(registry));
+        registry.register(new QuitCommand());
+
+        new Game(out, player, cell, registry).run();
     }
 }
