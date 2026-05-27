@@ -50,4 +50,10 @@ public class Player {
     public List<Item> getInventory() {return Collections.unmodifiableList(inventory);
     }
 
+    public void takeDamage(int amount){
+        if (amount < 0) amount = 0;
+        hp -= amount;
+        if (hp < 0) hp = 0;
+    }
+
 }

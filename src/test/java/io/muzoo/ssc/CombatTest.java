@@ -1,0 +1,40 @@
+package io.muzoo.ssc;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class CombatTest {
+
+    @Test
+    void hit_thatDropsMonsterToZero_killsIt_andSkipsRetaliation() {
+        Combat combat = new Combat(new ScriptedDice(true, 0));
+        Player player = new Player("Wylder", 30, 5);
+        Monster rat = new Monster("Rat", 5, 4);
+        combat.resolveRound(player, rat, new Weapon("Sword", "Pitted.", 6), new RecordingOutput());
+
+        assertFalse(rat.isAlive());
+        assertEquals(30, player.getHp());
+    }
+
+    @Test
+    void hit_thatLeavesMonsterAlive_drawsRetaliation() {
+        Combat combat = new Combat(new ScriptedDice(true, 0));
+        Player player = new Player("Wylder", 30, 5);
+        Monster ogre = new Monster("Ogre", 20, 4);
+        combat.resolveRound(player, ogre, new Weapon("Sword", "Pitted.", 6), new RecordingOutput());
+
+        assertEquals(14, ogre.getHp());
+        assertEquals(26, player.getHp());
+    }
+
+    @Test
+    void miss_doesNoDamage_andNoRetaliation() {
+        Combat combat = new Combat(new ScriptedDice(false, 0));
+        Player player = new Player("Wylder", 30, 5);
+        Monster ogre = new Monster("Ogre", 20, 4);
+        combat.resolveRound(player, ogre, new Weapon("Sword", "Pitted.", 6), new RecordingOutput());
+
+        assertEquals(20, ogre.getHp());
+        assertEquals(30, player.getHp());
+    }
+}

@@ -12,6 +12,7 @@ public class Room {
     private final String description;
     private final Map<Direction, Room> exits = new EnumMap<>(Direction.class);
     private final List<Item> items = new ArrayList<>();
+    private final List<Monster> monsters = new ArrayList<>();
 
     public Room(String name, String description){
         this.name = name;
@@ -46,4 +47,21 @@ public class Room {
         return Optional.empty();
     }
     public List<Item> getItems(){return Collections.unmodifiableList(items);}
+
+    public void addMonster(Monster monster) {monsters.add(monster);}
+
+    public List<Monster> getLivingMonsters(){
+        List<Monster> alive = new ArrayList<>();
+        for (Monster m : monsters){
+            if (m.isAlive()) alive.add(m);
+        }
+        return Collections.unmodifiableList(alive);
+    }
+
+    public Optional<Monster> findLivingMonster(String name){
+        for (Monster m : monsters){
+            if (m.isAlive() && m.matches(name)) return Optional.of(m);
+        }
+        return Optional.empty();
+    }
 }

@@ -16,5 +16,11 @@ public class LookCommand implements Command{
             String names = items.stream().map(Item::getName).collect(Collectors.joining(", "));
             context.out().println("You see: " + names);
         }
+
+        List<Monster> monsters = r.getLivingMonsters();
+        if (!monsters.isEmpty()){
+            String names = monsters.stream().map(Monster::getName).collect(Collectors.joining(". "));
+            context.out().println("Creatures: " + names);
+        }
     }
 }

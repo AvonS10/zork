@@ -5,6 +5,8 @@ public class Main extends SscAssignment {
 
     public static void main(String[] args) {
         GameOutput out = new ConsoleOutput();
+        DiceRoller dice = new RandomDiceRoller();
+        Combat combat = new Combat(dice);
 
         Player player = new Player("Wylder", 30, 5);
         Room cell = new Room("Damp Cell", "A cramped old jail cell. Water drips somewhere in the dark. To the north, a heavy door blocks the way.");
@@ -13,6 +15,7 @@ public class Main extends SscAssignment {
 
         cell.addItem(new Item("Rusty Key", "A corroded iron key. It might still turn a lock."));
         corridor.addItem(new Weapon("Broken Sword", "A short sword with a broken blade. Better than fits.", 6));
+        corridor.addMonster(new Monster("Ghoul", 12, 3));
 
         CommandRegistry registry = new CommandRegistry();
         registry.register(new InfoCommand());
@@ -21,6 +24,7 @@ public class Main extends SscAssignment {
         registry.register(new TakeCommand());
         registry.register(new DropCommand());
         registry.register(new InventoryCommand());
+        registry.register(new AttackCommand(combat));
         registry.register(new HelpCommand(registry));
         registry.register(new QuitCommand());
 
