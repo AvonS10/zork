@@ -11,10 +11,16 @@ public class Main extends SscAssignment {
         Room corridor = new Room("Stone Corridor", "A narrow corridor of damp mossy stone. The cell lies back to the south.");
         cell.connect(Direction.NORTH, corridor);
 
+        cell.addItem(new Item("Rusty Key", "A corroded iron key. It might still turn a lock."));
+        corridor.addItem(new Weapon("Broken Sword", "A short sword with a broken blade. Better than fits.", 6));
+
         CommandRegistry registry = new CommandRegistry();
         registry.register(new InfoCommand());
         registry.register(new LookCommand());
         registry.register(new GoCommand());
+        registry.register(new TakeCommand());
+        registry.register(new DropCommand());
+        registry.register(new InventoryCommand());
         registry.register(new HelpCommand(registry));
         registry.register(new QuitCommand());
 

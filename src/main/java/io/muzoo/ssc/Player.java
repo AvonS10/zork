@@ -1,10 +1,13 @@
 package io.muzoo.ssc;
 
+import java.util.*;
+
 public class Player {
     private final String name;
     private final int hpMax;
     private int hp;
     private int attackPower;
+    private final List<Item> inventory = new ArrayList<>();
 
     public Player(String name, int hpMax, int attackPower){
         this.name = name;
@@ -31,6 +34,20 @@ public class Player {
 
     public boolean isAlive(){
         return hp > 0;
+    }
+
+    public void addItem(Item item) {inventory.add(item);}
+    public void removeItem(Item item) {inventory.remove(item);}
+    public Optional<Item> findItem(String name){
+        for (Item item : inventory){
+            if (item.matches(name)){
+                return Optional.of(item);
+            }
+        }
+        return Optional.empty();
+    }
+
+    public List<Item> getInventory() {return Collections.unmodifiableList(inventory);
     }
 
 }
