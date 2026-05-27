@@ -3,6 +3,7 @@ package io.muzoo.ssc;
 public class Combat {
     private static final double PLAYER_HIT_CHANCE = 0.75;
     private static final double  MONSTER_RETALIATE_CHANCE = 0.50;
+    private static final int KILL_REWARD = 1;
 
     private final DiceRoller dice;
 
@@ -21,7 +22,9 @@ public class Combat {
         }
 
         if (!monster.isAlive()){
+            player.gainAttackPower(KILL_REWARD);
             out.println("The " + monster.getName() + " collapses, defeated!");
+            out.println("You feel stronger. (ATK " + player.getAttackPower() + ")");
             return;
         }
 

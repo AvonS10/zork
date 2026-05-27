@@ -4,6 +4,7 @@ import java.util.Optional;
 
 public class GoCommand implements Command{
     private final RoomView view;
+    private static final int REGEN_PER_MOVE = 2;
 
     public GoCommand(RoomView view){
         this.view = view;
@@ -25,6 +26,7 @@ public class GoCommand implements Command{
             return;
         }
         context.moveTo(next);
+        context.player().heal(REGEN_PER_MOVE);
         view.render(next, context.out());
     }
 }

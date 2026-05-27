@@ -44,6 +44,10 @@ public class AttackCommand implements Command {
         }
 
         combat.resolveRound(context.player(), target.get(), weapon, context.out());
+        if (!context.player().isAlive()){
+            context.out().println("You collapse, lifeless. Your adventure ends here...");
+            context.stop();
+        }
     }
 
     private Optional<Monster> resolveTarget(GameContext context, String monsterName){

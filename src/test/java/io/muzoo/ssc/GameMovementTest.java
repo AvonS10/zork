@@ -1,7 +1,7 @@
 package io.muzoo.ssc;
 
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.shadow.com.univocity.parsers.annotations.Parsed;
+
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -56,6 +56,54 @@ public class GameMovementTest {
 
         game.handle(new ParsedInput("go", "north"));
 
-        assertTrue(String.join("\n", out.lines()).contains("Goblin"));   // shared render shows it on arrival
+        assertTrue(String.join("\n", out.lines()).contains("Goblin"));
+    }
+
+    @Test
+    void successfulMove_healsTwoHp() {
+        RecordingOutput out = new RecordingOutput();
+        Room cell = new Room("Cell", "A damp cell.");
+        Room hall = new Room("Hall", "A long hall.");
+        cell.connect(Direction.NORTH, hall);
+        CommandRegistry registry = new CommandRegistry();
+        registry.register(new GoCommand(view));
+        Player wounded = new Player("Wylder", 30, 5);
+        wounded.takeDamage(10);
+        Game game = new Game(out, wounded, cell, registry);
+
+        game.handle(new ParsedInput("go", "north"));
+
+        assertEquals(22, wounded.getHp());
+    }
+
+    @Test
+    void successfulMove_clampsHealAtHpMax() {
+        RecordingOutput out = new RecordingOutput();
+        Room cell = new Room("Cell", "A damp cell.");
+        Room hall = new Room("Hall", "A long hall.");
+        cell.connect(Direction.NORTH, hall);
+        CommandRegistry registry = new CommandRegistry();
+        registry.register(new GoCommand(view));
+        Player full = new Player("Wylder", 30, 5);
+        Game game = new Game(out, full, cell, registry);
+
+        game.handle(new ParsedInput("go", "north"));
+
+        assertEquals(30, full.getHp());
+    }
+
+    @Test
+    void failedMove_doesNotHeal() {
+        RecordingOutput out = new RecordingOutput();
+        Room cell = new Room("Cell", "A damp cell.");
+        CommandRegistry registry = new CommandRegistry();
+        registry.register(new GoCommand(view));
+        Player wounded = new Player("Wylder", 30, 5);
+        wounded.takeDamage(10);
+        Game game = new Game(out, wounded, cell, registry);
+
+        game.handle(new ParsedInput("go", "north"));
+
+        assertEquals(20, wounded.getHp());
     }
 }

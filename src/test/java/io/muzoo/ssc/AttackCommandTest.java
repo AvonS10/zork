@@ -41,4 +41,42 @@ public class AttackCommandTest {
         assertTrue(joined.contains("goblin"));
         assertFalse(joined.contains("nothing here"));
     }
+
+    @Test
+    void fatalRetaliation_endsTheGame_withADeathScreen() {
+        RecordingOutput out = new RecordingOutput();
+        Room room = new Room("Cell", "Damp.");
+        Monster ogre = new Monster("Ogre", 100, 5);
+        room.addMonster(ogre);
+        Player player = new Player("Wylder", 5, 5);
+        player.addItem(new Weapon("Sword", "Sharp.", 6));
+        CommandRegistry registry = new CommandRegistry();
+        registry.register(new AttackCommand(new Combat(new ScriptedDice(true, 0))));
+        Game game = new Game(out, player, room, registry);
+
+        game.handle(new ParsedInput("attack", "ogre with sword"));
+
+        assertFalse(player.isAlive());
+        assertFalse(game.isRunning());
+        String joined = String.join("\n", out.lines()).toLowerCase();
+        assertTrue(joined.contains("collapse") || joined.contains("ends"));
+    }
+
+    @Test
+    void nonFatalRetaliation_doesNotEndTheGame() {
+        RecordingOutput out = new RecordingOutput();
+        Room room = new Room("Cell", "Damp.");
+        Monster ogre = new Monster("Ogre", 100, 3);
+        room.addMonster(ogre);
+        Player player = new Player("Wylder", 30, 5);
+        player.addItem(new Weapon("Sword", "Sharp.", 6));
+        CommandRegistry registry = new CommandRegistry();
+        registry.register(new AttackCommand(new Combat(new ScriptedDice(true, 0))));
+        Game game = new Game(out, player, room, registry);
+
+        game.handle(new ParsedInput("attack", "ogre with sword"));
+
+        assertTrue(player.isAlive());
+        assertTrue(game.isRunning());
+    }
 }

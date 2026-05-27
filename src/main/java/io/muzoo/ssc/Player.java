@@ -51,4 +51,14 @@ public class Player {
         if (hp < 0) hp = 0;
     }
 
+    public void heal(int amount){
+        if (amount < 0) amount = 0;
+        hp += amount;
+        if (hp > hpMax) hp = hpMax;
+    }
+
+    public void gainAttackPower(int amount){
+        if (amount < 0) amount = 0;
+        attackPower += amount;
+    }
 }

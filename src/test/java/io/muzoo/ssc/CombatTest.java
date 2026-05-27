@@ -37,4 +37,36 @@ public class CombatTest {
         assertEquals(20, ogre.getHp());
         assertEquals(30, player.getHp());
     }
+
+    @Test
+    void killing_aMonster_grantsOneAttackPower() {
+        Combat combat = new Combat(new ScriptedDice(true, 0));
+        Player player = new Player("Wylder", 30, 5);
+        Monster rat = new Monster("Rat", 5, 4);
+        combat.resolveRound(player, rat, new Weapon("Sword", "Pitted.", 6), new RecordingOutput());
+
+        assertFalse(rat.isAlive());
+        assertEquals(6, player.getAttackPower());
+    }
+
+    @Test
+    void hitting_butNotKilling_doesNotGrantAttackPower() {
+        Combat combat = new Combat(new ScriptedDice(true, 0));
+        Player player = new Player("Wylder", 30, 5);
+        Monster ogre = new Monster("Ogre", 20, 4);
+        combat.resolveRound(player, ogre, new Weapon("Sword", "Pitted.", 6), new RecordingOutput());
+
+        assertTrue(ogre.isAlive());
+        assertEquals(5, player.getAttackPower());
+    }
+
+    @Test
+    void missing_doesNotGrantAttackPower() {
+        Combat combat = new Combat(new ScriptedDice(false, 0));
+        Player player = new Player("Wylder", 30, 5);
+        Monster ogre = new Monster("Ogre", 20, 4);
+        combat.resolveRound(player, ogre, new Weapon("Sword", "Pitted.", 6), new RecordingOutput());
+
+        assertEquals(5, player.getAttackPower());
+    }
 }

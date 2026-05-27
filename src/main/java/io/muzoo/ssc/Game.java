@@ -40,6 +40,8 @@ public class Game implements GameContext{
         command.execute(this, input.args());
     }
 
+    boolean isRunning() {return running;}
+
     @Override public GameOutput out() {return out;}
     @Override public Player player() {return player; }
     @Override public Room currentRoom() {return currentRoom;}
