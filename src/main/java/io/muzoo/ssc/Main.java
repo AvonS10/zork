@@ -10,13 +10,7 @@ public class Main extends SscAssignment {
         RoomView view = new RoomView();
 
         Player player = new Player("Wylder", 30, 5);
-        Room cell = new Room("Damp Cell", "A cramped old jail cell. Water drips somewhere in the dark. To the north, a heavy door blocks the way.");
-        Room corridor = new Room("Stone Corridor", "A narrow corridor of damp mossy stone. The cell lies back to the south.");
-        cell.connect(Direction.NORTH, corridor);
-
-        cell.addItem(new Item("Rusty Key", "A corroded iron key. It might still turn a lock."));
-        corridor.addItem(new Weapon("Broken Sword", "A short sword with a broken blade. Better than fits.", 6));
-        corridor.addMonster(new Monster("Ghoul", 12, 3));
+        Level level = new KilnLevelFactory().create();
 
         CommandRegistry registry = new CommandRegistry();
         registry.register(new InfoCommand());
@@ -29,6 +23,6 @@ public class Main extends SscAssignment {
         registry.register(new HelpCommand(registry));
         registry.register(new QuitCommand());
 
-        new Game(out, player, cell, registry).run();
+        new Game(out, player, level.getStartRoom(), registry).run();
     }
 }
