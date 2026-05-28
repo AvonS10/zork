@@ -7,7 +7,7 @@ public class DefeatAllObjective implements Objective{
     }
 
     @Override
-    public boolean isComplete(Level level, Player player){
+    public boolean isComplete(Level level, Player player, Room current){
         for (Room room : level.getRooms()){
             if (!room.getLivingMonsters().isEmpty()){
                 return false;

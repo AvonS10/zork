@@ -13,7 +13,7 @@ public class DefeatBossObjective implements Objective{
     }
 
     @Override
-    public boolean isComplete(Level level, Player player){
+    public boolean isComplete(Level level, Player player, Room current){
         for (Room room : level.getRooms()){
             if (room.findLivingMonster(bossName).isPresent()){
                 return false;

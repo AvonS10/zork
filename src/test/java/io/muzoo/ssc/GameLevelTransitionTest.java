@@ -106,4 +106,25 @@ public class GameLevelTransitionTest {
         game.handle(new ParsedInput("look", ""));
         assertEquals("Cell -- Damp.", out.lines().get(0));
     }
+
+    @Test
+    void finalLevelWithOutro_printsTheOutroAsTheVictoryBanner() {
+        RecordingOutput out = new RecordingOutput();
+        Room arena = new Room("Kiln", "Fire.");
+        arena.addMonster(new Monster("Soul of Cinder", 1, 1));
+        Player player = new Player("Wylder", 30, 5);
+        player.addItem(new Weapon("Sword", "Sharp.", 6));
+        CommandRegistry registry = new CommandRegistry();
+        registry.register(new AttackCommand(new Combat(new ScriptedDice(true, 0))));
+        Level kiln = new Level("Kiln", "End.", arena, List.of(arena),
+                new DefeatBossObjective("Soul of Cinder"),
+                "THE FIRE IS LINKED. You have prevailed, Ashen One.");
+        Game game = new Game(out, player, List.of(kiln), registry);
+
+        game.handle(new ParsedInput("attack", "soul of cinder with sword"));
+        game.advanceIfComplete();
+
+        assertFalse(game.isRunning());
+        assertTrue(String.join("\n", out.lines()).contains("THE FIRE IS LINKED"));
+    }
 }

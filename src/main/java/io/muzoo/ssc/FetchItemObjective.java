@@ -15,7 +15,7 @@ public class FetchItemObjective implements Objective{
     }
 
     @Override
-    public boolean isComplete(Level level, Player player){
+    public boolean isComplete(Level level, Player player, Room current){
         for (Room room : level.getRooms()){
             if (room.getName().equalsIgnoreCase(roomName)){
                 return room.findItem(itemName).isPresent();

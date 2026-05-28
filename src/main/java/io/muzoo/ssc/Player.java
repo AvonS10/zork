@@ -45,10 +45,12 @@ public class Player {
     public List<Item> getInventory() {return Collections.unmodifiableList(inventory);
     }
 
-    public void takeDamage(int amount){
+    public int takeDamage(int amount){
         if (amount < 0) amount = 0;
+        int before = hp;
         hp -= amount;
         if (hp < 0) hp = 0;
+        return before - hp;
     }
 
     public void heal(int amount){

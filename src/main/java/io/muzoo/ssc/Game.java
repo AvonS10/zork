@@ -53,16 +53,22 @@ public class Game implements GameContext{
 
     void advanceIfComplete(){
         Level level = currentLevel();
-        if (!level.isComplete(player)){
+        if (!level.isComplete(player, currentRoom)){
             return;
         }
 
         out.println("");
-        out.println("--- " + level.getName() + " complete! ---");
+        if (!level.getOutro().isBlank()){
+            out.println(level.getOutro());
+        } else {
+            out.println("--- " + level.getName() + " complete! ---");
+        }
 
         if (currentLevelIndex == levels.size() - 1){
-            out.println("");
-            out.println("You are victorious. Behold, the First Flame lieth in your hands...and so does the fate of the world");
+            if (level.getOutro().isBlank()){
+                out.println("");
+                out.println("You stand victorious. All trials are overcome.");
+            }
             stop();
             return;
         }
@@ -71,7 +77,6 @@ public class Game implements GameContext{
         out.println("You rest a while and recover your strength. (HP " + player.getHp() + "/" + player.getHpMax() + ")");
         currentLevelIndex++;
         enterLevel(currentLevel());
-
     }
 
     private void enterLevel(Level level){
@@ -86,14 +91,10 @@ public class Game implements GameContext{
         return levels.get(currentLevelIndex);
     }
 
-
-
     @Override public GameOutput out() {return out;}
     @Override public Player player() {return player; }
     @Override public Room currentRoom() {return currentRoom;}
     @Override public Objective currentObjective() {return currentLevel().getObjective();}
     @Override public void moveTo(Room room) {this.currentRoom = room;}
     @Override public void stop() {this.running = false;}
-
-
 }

@@ -24,9 +24,13 @@ public class LevelFactoryTest {
     @Test
     void each_levelStartsIncomplete() {
         Player p = new Player("Tester", 30, 5);
-        assertFalse(new DungeonLevelFactory().create().isComplete(p));
-        assertFalse(new CathedralLevelFactory().create().isComplete(p));
-        assertFalse(new KilnLevelFactory().create().isComplete(p));
+        for (LevelFactory factory : List.of(
+                new DungeonLevelFactory(),
+                new CathedralLevelFactory(),
+                new KilnLevelFactory())) {
+            Level level = factory.create();
+            assertFalse(level.isComplete(p, level.getStartRoom()));
+        }
     }
 
     @Test

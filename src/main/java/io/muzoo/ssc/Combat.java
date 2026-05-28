@@ -1,7 +1,6 @@
 package io.muzoo.ssc;
 
 public class Combat {
-    private static final double  MONSTER_RETALIATE_CHANCE = 0.50;
     private static final int KILL_REWARD = 1;
 
     private final DiceRoller dice;
@@ -17,16 +16,14 @@ public class Combat {
             player.gainAttackPower(KILL_REWARD);
             out.println("The " + monster.getName() + " collapses, defeated!");
             out.println("You feel stronger. (ATK " + player.getAttackPower() + ")");
+            monster.getDrop().ifPresent(item -> {
+                player.addItem(item);
+                out.println("You received the " + item.getName() + ".");
+            });
             return;
         }
 
-        if (dice.chance(MONSTER_RETALIATE_CHANCE)){
-            int damage = monster.getAttackPower();
-            player.takeDamage(damage);
-            out.println("The " + monster.getName() + " retaliates for " + damage + " damage. (HP " + player.getHp() + "/" + player.getHpMax() + ")");
-        } else {
-            out.println("The " + monster.getName() + " flinches but does not strike back.");
-        }
+        monster.getRetaliation().retaliate(player, monster, dice, out);
     }
 
     private void playerSwing(Player player, Monster monster, Weapon weapon, GameOutput out){
@@ -35,11 +32,11 @@ public class Combat {
                 int damage = weapon.getDamage() + dice.nextInt(player.getAttackPower() + 1);
                 monster.takeDamage(damage);
                 out.println(player.getName() + " hits the " + monster.getName()
-                + " with the " + weapon.getName() + " for " + damage + " damage! ("
-                + monster.getName() + " HP " + monster.getHp() + "/" + monster.getHpMax() + ")");
+                        + " with the " + weapon.getName() + " for " + damage + " damage! ("
+                        + monster.getName() + " HP " + monster.getHp() + "/" + monster.getHpMax() + ")");
             } else {
-                out.println(player.getName() + " swings at the " + monster.getName() +
-                        " with the " + weapon.getName() + " and misses.");
+                out.println(player.getName() + " swings at the " + monster.getName()
+                        + " with the " + weapon.getName() + " and misses.");
             }
             if (!monster.isAlive()){
                 break;

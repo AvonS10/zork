@@ -11,6 +11,7 @@ public class Room {
     private final String name;
     private final String description;
     private final Map<Direction, Room> exits = new EnumMap<>(Direction.class);
+    private final Map<Direction, Lock> locks = new EnumMap<>(Direction.class);
     private final List<Item> items = new ArrayList<>();
     private final List<Monster> monsters = new ArrayList<>();
 
@@ -32,8 +33,18 @@ public class Room {
         neighbor.exits.put(dir.opposite(), this);
     }
 
+    public void connectLocked(Direction dir, Room neighbor, Lock lock){
+        connect(dir, neighbor);
+        this.locks.put(dir, lock);
+        neighbor.locks.put(dir.opposite(), lock);
+    }
+
     public Room getExit(Direction dir){
         return exits.get(dir);
+    }
+
+    public Optional<Lock> getLock(Direction dir){
+        return Optional.ofNullable(locks.get(dir));
     }
 
     public void addItem(Item item) {items.add(item);}

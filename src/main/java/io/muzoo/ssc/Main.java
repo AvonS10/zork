@@ -11,11 +11,22 @@ public class Main extends SscAssignment {
         Combat combat = new Combat(dice);
         RoomView view = new RoomView();
 
-        Player player = new Player("Wylder", 30, 5);
+        Player player = new Player("Ashen One", 45, 5);
+        player.addItem(new Weapon("Broken Straight Sword",
+                "A shattered blade, barely more than a hilt. It will have to do.", 5, 0.90, 1));
+
         List<Level> levels = List.of(
-                new DungeonLevelFactory().create(),
-                new CathedralLevelFactory().create(),
-                new KilnLevelFactory().create()
+                new UndeadAsylumFactory().create(),
+                new FirelinkAwakeningFactory().create(),
+                new CathedralOfTheDeepFactory().create(),
+                new AnorLondoFactory().create(),
+                new GreatSwampFactory().create(),
+                new FarronKeepFactory().create(),
+                new LothricCastleFactory().create(),
+                new ThroneOfLothricFactory().create(),
+                new FirelinkReturnFactory().create(),
+                new KilnFactory(dice).create()
+
         );
 
         CommandRegistry registry = new CommandRegistry();

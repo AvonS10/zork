@@ -25,6 +25,18 @@ public class GoCommand implements Command{
             context.out().println("You can't go " + dir.name().toLowerCase() + " from here.");
             return;
         }
+
+        Optional<Lock> lock = context.currentRoom().getLock(dir);
+        if (lock.isPresent() && !lock.get().isUnlocked()){
+            Lock l = lock.get();
+            if (!l.canOpen(context.player())){
+                context.out().println(l.lockedMessage());
+                return;
+            }
+            l.open(context.player());
+            context.out().println("The way opens.");
+        }
+
         context.moveTo(next);
         context.player().heal(REGEN_PER_MOVE);
         view.render(next, context.out());

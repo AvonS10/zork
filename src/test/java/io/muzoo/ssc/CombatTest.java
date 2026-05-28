@@ -93,4 +93,26 @@ public class CombatTest {
         assertEquals(1, hitLines);
         assertFalse(imp.isAlive());
     }
+
+    @Test
+    void killing_aMonsterWithADrop_awardsItToThePlayer() {
+        Combat combat = new Combat(new ScriptedDice(true, 0));
+        Player player = new Player("Wylder", 30, 5);
+        Monster boss = new Monster("Aldrich", 4, 0, new BasicStrike(0.0), new Item("Cinders of Aldrich", "Ash."));
+
+        combat.resolveRound(player, boss, new Weapon("Sword", "Pitted.", 6), new RecordingOutput());
+
+        assertTrue(player.findItem("cinders of aldrich").isPresent());
+    }
+
+    @Test
+    void killing_aMonsterWithoutADrop_awardsNothing() {
+        Combat combat = new Combat(new ScriptedDice(true, 0));
+        Player player = new Player("Wylder", 30, 5);
+        Monster rat = new Monster("Rat", 4, 0);
+
+        combat.resolveRound(player, rat, new Weapon("Sword", "Pitted.", 6), new RecordingOutput());
+
+        assertTrue(player.getInventory().isEmpty());
+    }
 }
