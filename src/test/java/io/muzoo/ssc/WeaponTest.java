@@ -19,4 +19,23 @@ public class WeaponTest {
 
         assertTrue(room.findItem("WAR AXE").isPresent());
     }
+
+    @Test
+    void weapon_clampsHitChance_andFloorsHitsAtOne() {
+        Weapon over = new Weapon("Overcharged", "Bad numbers.", 5, 1.5, 0);
+        assertEquals(1.0, over.getHitChance());
+        assertEquals(1, over.getHits());
+
+        Weapon under = new Weapon("Cursed", "Bad numbers.", 5, -0.5, 3);
+        assertEquals(0.0, under.getHitChance());
+        assertEquals(3, under.getHits());
+    }
+
+    @Test
+    void weapon_threeArgCtor_isReliableSingleHit() {
+        Weapon w = new Weapon("Plain Sword", "Nothing special.", 6);
+        assertEquals(1.0, w.getHitChance());
+        assertEquals(1, w.getHits());
+    }
+
 }

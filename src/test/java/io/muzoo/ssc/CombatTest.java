@@ -69,4 +69,28 @@ public class CombatTest {
 
         assertEquals(5, player.getAttackPower());
     }
+
+    @Test
+    void multiHitWeapon_landsEveryHitWhenAllRollsSucceed() {
+        Combat combat = new Combat(new ScriptedDice(true, 0));
+        Player player = new Player("Wylder", 30, 5);
+        Monster ogre = new Monster("Ogre", 40, 4);
+        combat.resolveRound(player, ogre, new Weapon("Twinblades", "Paired.", 5, 0.8, 2), new RecordingOutput());
+
+        assertEquals(30, ogre.getHp());
+    }
+
+    @Test
+    void multiHitWeapon_stopsSwingingOnceMonsterIsDead() {
+        RecordingOutput out = new RecordingOutput();
+        Combat combat = new Combat(new ScriptedDice(true, 0));
+        Player player = new Player("Wylder", 30, 5);
+        Monster imp = new Monster("Imp", 4, 9);   // first 5-damage hit kills it
+
+        combat.resolveRound(player, imp, new Weapon("Twinblades", "Paired.", 5, 0.8, 2), out);
+
+        long hitLines = out.lines().stream().filter(l -> l.contains("hits the Imp")).count();
+        assertEquals(1, hitLines);
+        assertFalse(imp.isAlive());
+    }
 }
