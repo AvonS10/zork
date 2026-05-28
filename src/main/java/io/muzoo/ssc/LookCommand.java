@@ -1,6 +1,7 @@
 package io.muzoo.ssc;
 
 
+import java.util.List;
 
 public class LookCommand implements Command{
 
@@ -15,4 +16,6 @@ public class LookCommand implements Command{
     public void execute(GameContext context, String args){
         view.render(context.currentRoom(), context.out());
     }
+
+    @Override public List<String> aliases() {return List.of("l", "see");}
 }

@@ -1,5 +1,7 @@
 package io.muzoo.ssc;
 
+import java.util.List;
+
 public class QuitCommand implements Command{
     public String name() {return "quit";}
     public String description() {return "exit the game";}
@@ -7,4 +9,6 @@ public class QuitCommand implements Command{
         context.out().println("Goodbye!");
         context.stop();
     }
+
+    @Override public List<String> aliases() {return List.of("q", "exit");}
 }

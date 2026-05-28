@@ -29,4 +29,23 @@ public class CommandRegistryTest {
         List<String> verbs = registry.all().stream().map(Command::name).collect(Collectors.toList());
         assertEquals(List.of("info", "look", "go"), verbs);
     }
+
+    @Test
+    void lookup_resolvesAliasesToTheSameCommand(){
+        CommandRegistry registry = new CommandRegistry();
+        LookCommand look = new LookCommand(view);
+        registry.register(look);
+
+        assertSame(look, registry.lookup("look"));
+        assertSame(look, registry.lookup("l"));
+    }
+
+    @Test
+    void all_listsEachCommandOnce_despiteAliases(){
+        CommandRegistry registry = new CommandRegistry();
+        registry.register(new InventoryCommand());
+
+        List<String> verbs = registry.all().stream().map(Command::name).collect(Collectors.toList());
+        assertEquals(List.of("inventory"), verbs);
+    }
 }

@@ -16,4 +16,6 @@ public class InventoryCommand implements Command{
             context.out().println("   " + item.getName() + " - " + item.getDescription());
         }
     }
+
+    @Override public List<String> aliases() {return List.of("i", "inv");}
 }

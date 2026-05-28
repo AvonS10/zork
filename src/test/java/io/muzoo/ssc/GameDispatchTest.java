@@ -29,4 +29,16 @@ public class GameDispatchTest {
         assertTrue(out.lines().get(0).toLowerCase().contains("not recognized"));
 
     }
+
+    @Test
+    void anAlias_dispatchesTheAliasedCommand(){
+        RecordingOutput out = new RecordingOutput();
+        CommandRegistry registry = new CommandRegistry();
+        registry.register(new InventoryCommand());
+        Game game = new Game(out, new Player("Wylder", 30, 5), new Room("Cell", "Damp."), registry);
+
+        game.handle(new ParsedInput("i", ""));
+
+        assertTrue(out.lines().get(0).toLowerCase().contains("carrying"));
+    }
 }

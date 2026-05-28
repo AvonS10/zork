@@ -1,5 +1,6 @@
 package io.muzoo.ssc;
 
+import java.util.List;
 import java.util.Optional;
 
 public class TakeCommand implements Command{
@@ -21,4 +22,6 @@ public class TakeCommand implements Command{
         context.player().addItem(item);
         context.out().println("You took the " + item.getName() + ".");
     }
+
+    @Override public List<String> aliases() {return List.of("get", "grab");}
 }
