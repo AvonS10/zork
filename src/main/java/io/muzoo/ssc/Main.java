@@ -1,6 +1,8 @@
 package io.muzoo.ssc;
 import io.muzoo.ssc.assignment.tracker.SscAssignment;
 
+import java.util.List;
+
 public class Main extends SscAssignment {
 
     public static void main(String[] args) {
@@ -10,7 +12,11 @@ public class Main extends SscAssignment {
         RoomView view = new RoomView();
 
         Player player = new Player("Wylder", 30, 5);
-        Level level = new KilnLevelFactory().create();
+        List<Level> levels = List.of(
+                new DungeonLevelFactory().create(),
+                new CathedralLevelFactory().create(),
+                new KilnLevelFactory().create()
+        );
 
         CommandRegistry registry = new CommandRegistry();
         registry.register(new InfoCommand());
@@ -23,6 +29,6 @@ public class Main extends SscAssignment {
         registry.register(new HelpCommand(registry));
         registry.register(new QuitCommand());
 
-        new Game(out, player, level.getStartRoom(), registry).run();
+        new Game(out, player, levels, registry).run();
     }
 }

@@ -57,6 +57,10 @@ public class Player {
         if (hp > hpMax) hp = hpMax;
     }
 
+    public void restoreFull(){
+        hp = hpMax;
+    }
+
     public void gainAttackPower(int amount){
         if (amount < 0) amount = 0;
         attackPower += amount;

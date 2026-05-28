@@ -26,8 +26,7 @@ public class GameMovementTest {
 
         game.handle(new ParsedInput("go", "north"));
 
-        assertTrue(out.lines().contains("Hall"));
-        assertTrue(out.lines().contains("A long hall."));
+        assertTrue(out.lines().contains("Hall -- A long hall."));
     }
 
     @Test
@@ -39,7 +38,7 @@ public class GameMovementTest {
         out.lines().clear();
         game.handle(new ParsedInput("look", ""));
 
-        assertEquals("Cell", out.lines().get(0));
+        assertEquals("Cell -- A damp cell.", out.lines().get(0));
     }
 
     @Test

@@ -21,7 +21,7 @@ public class GameInfoLookTest {
 
         game.handle(new ParsedInput("look", ""));
 
-        assertEquals(List.of("Cell", "A damp cell."), out.lines());
+        assertEquals(List.of("Cell -- A damp cell."), out.lines());
     }
 
     @Test
@@ -35,5 +35,21 @@ public class GameInfoLookTest {
         assertTrue(statLine.contains("Wylder"));
         assertTrue(statLine.contains("30"));
         assertTrue(statLine.contains("5"));
+    }
+
+    @Test
+    void info_includesTheCurrentObjective() {
+        RecordingOutput out = new RecordingOutput();
+        Room room = new Room("Cell", "A damp cell.");
+        Level level = new Level("Test", "Intro.", room, List.of(room),
+                new FetchItemObjective("Brass Key", "The Vault"));
+        Game game = new Game(out, new Player("Wylder", 30, 5),
+                List.of(level), registryWith(new InfoCommand()));
+
+        game.handle(new ParsedInput("info", ""));
+
+        String joined = String.join("\n", out.lines());
+        assertTrue(joined.contains("Brass Key"));
+        assertTrue(joined.contains("The Vault"));
     }
 }

@@ -8,5 +8,6 @@ public class InfoCommand implements Command{
         Room r = context.currentRoom();
         context.out().println(p.getName() + "   HP " + p.getHp() + "/" + p.getHpMax() + "   ATK " + p.getAttackPower());
         context.out().println(r.getName() + " - " + r.getDescription());
+        context.out().println("Objective: " + context.currentObjective().describe());
     }
 }
